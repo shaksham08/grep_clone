@@ -22,6 +22,12 @@ function matchPattern(inputLine, pattern) {
   } else if (isCharacterClass(pattern)) {
     const chars = pattern.slice(1, pattern.length - 1);
     return inputLine.split("").some((char) => chars.includes(char));
+  } else if (isCharacterClass(pattern)) {
+    const chars = pattern.slice(1, pattern.length - 1);
+    return inputLine.split("").some((char) => chars.includes(char));
+  } else if (isCharacterClass(pattern) && pattern[1] === "^") {
+    const chars = pattern.slice(2, pattern.length - 1);
+    return !inputLine.split("").some((char) => chars.includes(char));
   } else {
     throw new Error(`Unhandled pattern ${pattern}`);
   }
