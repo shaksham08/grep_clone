@@ -6,13 +6,22 @@ const isAlphaNumeric = (char) =>
 
 const isDigit = (char) => char >= "0" && char <= "9";
 
+const isCharacterClass = (pattern) =>
+  pattern[0] === "[" && pattern[pattern.length - 1] === "]";
+
 function matchPattern(inputLine, pattern) {
   if (pattern.length === 1) {
     return inputLine.includes(pattern);
+    // check for digits
   } else if (pattern === "\\d") {
     return inputLine.split("").some((char) => isDigit(char));
+    // check for alphanumeric
   } else if (pattern === "\\w") {
     return inputLine.split("").some((char) => isAlphaNumeric(char));
+    // check for character class
+  } else if (isCharacterClass(pattern)) {
+    const chars = pattern.slice(1, pattern.length - 1);
+    return inputLine.split("").some((char) => chars.includes(char));
   } else {
     throw new Error(`Unhandled pattern ${pattern}`);
   }
