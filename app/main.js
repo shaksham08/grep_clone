@@ -1,18 +1,18 @@
+const isAlphaNumeric = (char) =>
+  (char >= "0" && char <= "9") ||
+  (char >= "a" && char <= "z") ||
+  (char >= "A" && char <= "Z") ||
+  char === "_";
+
+const isDigit = (char) => char >= "0" && char <= "9";
+
 function matchPattern(inputLine, pattern) {
   if (pattern.length === 1) {
     return inputLine.includes(pattern);
   } else if (pattern === "\\d") {
-    return inputLine.split("").some((char) => char >= "0" && char <= "9");
+    return inputLine.split("").some((char) => isDigit(char));
   } else if (pattern === "\\w") {
-    return inputLine
-      .split("")
-      .some(
-        (char) =>
-          (char >= "0" && char <= "9") ||
-          (char >= "a" && char <= "z") ||
-          (char >= "A" && char <= "Z") ||
-          char === "_"
-      );
+    return inputLine.split("").some((char) => isAlphaNumeric(char));
   } else {
     throw new Error(`Unhandled pattern ${pattern}`);
   }
